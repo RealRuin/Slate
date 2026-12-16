@@ -1,0 +1,52 @@
+local library = {}
+function library:CreateWindow(options)
+    local hui = gethui()
+    if type(options) ~= "table" then
+        error("Table expected, got " .. type(options),2)
+    end
+    if hui and hui:FindFirstChild("SpookyWare") then
+        error("Window found, you can only have one window open at a time",2)
+    end
+    local folder = Instance.new("Folder")
+    folder.Name = "SpookyWare"
+    local s = Instance.new("ScreenGui")
+    s.ResetOnSpawn = false
+    s.Parent = folder
+    local window = Instance.new("Frame")
+    window.Name = "Main"
+    window.Size = UDim2.new(0,600,0,30)
+    window.Position = UDim2.new(0,-300,0,-200)
+    window.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    window.Active = true
+    window.Selectable = true
+    window.Draggable = true
+    window.BorderSizePixel = 0
+    window.Parent = s
+    local exec,ver = identifyexecutor()
+    local title = Instance.new("TextLabel")
+    title.Name = "Title"
+    title.Size = UDim2.new(0,95,0,20)
+    title.Position = UDim2.new(0,5,0,5)
+    title.Text = exec .. " " .. ver
+    title.TextSize = 16
+    title.TextColor3 = Color3.new(1,1,1)
+    title.Font = Enum.Font.Code
+    title.BackgroundTransparency = 1
+    title.BorderSizePixel = 0
+    title.Parent = window
+    local exit = Instance.new("TextButton")
+    exit.Name = "Exit"
+    exit.Size = UDim2.new(0,30,0,30)
+    exit.Position = UDim2.new(0,570,0,0)
+    exit.BorderSizePixel = 0
+    exit.BackgroundTransparency = 1
+    exit.Text = "X"
+    exit.Font = Enum.Font.Code
+    exit.TextColor3 = Color3.new(1,1,1)
+    exit.TextSize = 16
+    exit.Activated:Connect(function()
+        folder:Destroy()
+    end)
+    exit.Parent = window
+end
+return library
