@@ -20,7 +20,7 @@ function library:CreateWindow(options)
     window.Name = "Main"
     window.Size = UDim2.new(0,600,0,30)
     window.Position = UDim2.new(0.5,-300,0.5,-200)
-    window.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    window.BackgroundColor3 = Color3.fromRGB(60,60,60)
     window.Active = true
     window.Selectable = true
     window.Draggable = true
@@ -29,12 +29,11 @@ function library:CreateWindow(options)
     local exec,ver = identifyexecutor()
     local title = Instance.new("TextLabel")
     title.Name = "Title"
-    title.Size = UDim2.new(0,95,0,20)
-    title.Position = UDim2.new(0,5,0,5)
+    title.Size = UDim2.new(0,480,0,20)
+    title.Position = UDim2.new(0,60,0,5)
     title.Text = options.Name .. " | " .. exec .. " " .. ver
     title.TextSize = 16
     title.TextColor3 = Color3.new(1,1,1)
-    title.TextXAlignment = Enum.TextXAlignment.Left
     title.Font = Enum.Font.Code
     title.BackgroundTransparency = 1
     title.BorderSizePixel = 0
