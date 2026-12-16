@@ -12,6 +12,7 @@ function library:CreateWindow(options)
     end
     local folder = Instance.new("Folder")
     folder.Name = "SpookyWare"
+    folder.Parent = hui
     local s = Instance.new("ScreenGui")
     s.ResetOnSpawn = false
     s.Parent = folder
