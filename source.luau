@@ -18,7 +18,7 @@ function library:CreateWindow(options)
     local window = Instance.new("Frame")
     window.Name = "Main"
     window.Size = UDim2.new(0,600,0,30)
-    window.Position = UDim2.new(0,-300,0,-200)
+    window.Position = UDim2.new(0.5,-300,0.5,-200)
     window.BackgroundColor3 = Color3.fromRGB(30,30,30)
     window.Active = true
     window.Selectable = true
