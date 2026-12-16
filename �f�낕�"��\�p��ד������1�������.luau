@@ -4,6 +4,9 @@ function library:CreateWindow(options)
     if type(options) ~= "table" then
         error("Table expected, got " .. type(options),2)
     end
+    if type(options.Name) ~= "string" then
+        error("String expected, got " .. type(options.Name))
+    end
     if hui and hui:FindFirstChild("SpookyWare") then
         error("Window found, you can only have one window open at a time",2)
     end
@@ -27,7 +30,7 @@ function library:CreateWindow(options)
     title.Name = "Title"
     title.Size = UDim2.new(0,95,0,20)
     title.Position = UDim2.new(0,5,0,5)
-    title.Text = exec .. " " .. ver
+    title.Text = options.Name .. " | " .. exec .. " " .. ver
     title.TextSize = 16
     title.TextColor3 = Color3.new(1,1,1)
     title.Font = Enum.Font.Code
