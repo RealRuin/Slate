@@ -34,6 +34,7 @@ function library:CreateWindow(options)
     title.Text = options.Name .. " | " .. exec .. " " .. ver
     title.TextSize = 16
     title.TextColor3 = Color3.new(1,1,1)
+    title.TextXAlignment = Enum.TextXAlignment.Left
     title.Font = Enum.Font.Code
     title.BackgroundTransparency = 1
     title.BorderSizePixel = 0
