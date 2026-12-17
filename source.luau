@@ -32,9 +32,8 @@ function library:CreateWindow(options)
     title.Size = UDim2.new(0,480,0,20)
     title.Position = UDim2.new(0,60,0,5)
     title.Text = options.Name .. " " .. ver
-    title.TextSize = 16
+    title.TextSize = 14
     title.TextColor3 = Color3.new(1,1,1)
-    title.Font = Enum.Font.Code
     title.BackgroundTransparency = 1
     title.BorderSizePixel = 0
     title.Parent = window
@@ -47,14 +46,14 @@ function library:CreateWindow(options)
     exit.Text = "X"
     exit.Font = Enum.Font.Code
     exit.TextColor3 = Color3.new(1,1,1)
-    exit.TextSize = 16
+    exit.TextSize = 14
     exit.Activated:Connect(function()
         folder:Destroy()
     end)
     exit.Parent = window
     local main = Instance.new("Frame")
     main.Name = "Main"
-    main.Size = UDim2.new(0,600,0,370)
+    main.Size = UDim2.new(0,600,0,270)
     main.Position = UDim2.new(0,0,0,30)
     main.BackgroundColor3 = Color3.fromRGB(50,50,50)
     main.BorderSizePixel = 0
