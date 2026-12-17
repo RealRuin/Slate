@@ -7,11 +7,11 @@ function library:CreateWindow(options)
     if type(options.Name) ~= "string" then
         error("String expected, got " .. type(options.Name))
     end
-    if hui and hui:FindFirstChild("SpookyWare") then
+    if hui and hui:FindFirstChild("SlateUI") then
         error("Window found, you can only have one window open at a time",2)
     end
     local folder = Instance.new("Folder")
-    folder.Name = "SpookyWare"
+    folder.Name = "SlateUI"
     folder.Parent = hui
     local s = Instance.new("ScreenGui")
     s.ResetOnSpawn = false
@@ -34,6 +34,7 @@ function library:CreateWindow(options)
     title.Text = options.Name .. " " .. ver
     title.TextSize = 14
     title.TextColor3 = Color3.new(1,1,1)
+    title.Font = Enum.Font.Code
     title.BackgroundTransparency = 1
     title.BorderSizePixel = 0
     title.Parent = window
