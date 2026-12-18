@@ -97,6 +97,10 @@ function library:CreateWindow(options)
         tabbutton.Position = UDim2.new(0,0,0,tabpos)
         tabbutton.BackgroundColor3 = Color3.fromRGB(30,30,30)
         tabbutton.BorderSizePixel = 0
+        tabbutton.Text = options.Name
+        tabbutton.TextSize = 10
+        tabbutton.Font = Enum.Font.Code
+        tabbuton.TextColor3 = Color3.new(1,1,1)
         tabbutton.Parent = tabs
         local tab = Instance.new("ScrollingFrame")
         tab.Name = options.Name
