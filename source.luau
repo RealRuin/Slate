@@ -105,6 +105,7 @@ function library:CreateWindow(options)
         tab.CanvasSize = UDim2.new(0,0,0,0)
         tab.BorderSizePixel = 0
         tab.Visible = false
+        tab.Parent = main
         tabbutton.Activated:Connect(function()
             for _, r in pairs(container:GetChildren()) do
                 r.Visible = false
