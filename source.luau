@@ -18,7 +18,7 @@ function library:CreateWindow(options)
     s.Parent = folder
     local window = Instance.new("Frame")
     window.Name = "Main"
-    window.Size = UDim2.new(0,600,0,30)
+    window.Size = UDim2.new(0,600,0,20)
     window.Position = UDim2.new(0.5,-300,0.5,-200)
     window.BackgroundColor3 = Color3.fromRGB(60,60,60)
     window.Active = true
@@ -30,7 +30,7 @@ function library:CreateWindow(options)
     local title = Instance.new("TextLabel")
     title.Name = "Title"
     title.Size = UDim2.new(0,480,0,20)
-    title.Position = UDim2.new(0,60,0,5)
+    title.Position = UDim2.new(0,60,0,0)
     title.Text = options.Name .. " " .. ver
     title.TextSize = 14
     title.TextColor3 = Color3.new(1,1,1)
@@ -55,7 +55,7 @@ function library:CreateWindow(options)
     local main = Instance.new("Frame")
     main.Name = "Main"
     main.Size = UDim2.new(0,600,0,270)
-    main.Position = UDim2.new(0,0,0,30)
+    main.Position = UDim2.new(0,0,0,20)
     main.BackgroundColor3 = Color3.fromRGB(50,50,50)
     main.BorderSizePixel = 0
     main.Parent = window
@@ -74,5 +74,6 @@ function library:CreateWindow(options)
     tabs.BorderSizePixel = 0
     tabs.ScrollBarThickness = 0
     tabs.CanvasSize = UDim2.new(0,0,0,0)
+    tabs.Parent = main
 end
 return library
