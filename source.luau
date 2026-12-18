@@ -86,21 +86,22 @@ function library:CreateWindow(options)
         end
         local tabpos = 0
         for _, r in pairs(tabs:GetChildren()) do
-            tabpos += 20
+            tabpos += 25
         end
-        if tabpos == 100 then
-            error("You can only have 5 tabs",2)
+        if tabpos == 250 then
+            error("You can only have 10 tabs",2)
         end
         local tabbutton = Instance.new("TextButton")
         tabbutton.Name = options.Name
-        tabbutton.Size = UDim2.new(0,100,0,20)
+        tabbutton.Size = UDim2.new(0,100,0,25)
         tabbutton.Position = UDim2.new(0,0,0,tabpos)
         tabbutton.BackgroundColor3 = Color3.fromRGB(30,30,30)
         tabbutton.BorderSizePixel = 0
         tabbutton.Text = options.Name
-        tabbutton.TextSize = 10
+        tabbutton.TextSize = 12
         tabbutton.Font = Enum.Font.Code
         tabbutton.TextColor3 = Color3.new(1,1,1)
+        tabbutton.AutoButtonColor = false
         tabbutton.Parent = tabs
         local tab = Instance.new("ScrollingFrame")
         tab.Name = options.Name
