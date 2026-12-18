@@ -78,7 +78,7 @@ function library:CreateWindow(options)
     tabs.Parent = main
     local windowstuff = {}
     function windowstuff:CreateTab(options)
-        if type(options) ~= "function" then
+        if type(options) ~= "table" then
             error("Table expected, got " .. type(options),2)
         end
         if type(options.Name) ~= "string" then
