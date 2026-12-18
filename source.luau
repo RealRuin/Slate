@@ -88,9 +88,7 @@ function library:CreateWindow(options)
         for _, r in pairs(tabs:GetChildren()) do
             tabpos += 25
         end
-        if tabpos == 250 then
-            error("You can only have 10 tabs",2)
-        end
+        tabs.CanvasSize = tabs.CanvasSize + UDim2.new(0,0,0,25)
         local tabbutton = Instance.new("TextButton")
         tabbutton.Name = options.Name
         tabbutton.Size = UDim2.new(0,100,0,25)
