@@ -100,7 +100,7 @@ function library:CreateWindow(options)
         tabbutton.Text = options.Name
         tabbutton.TextSize = 10
         tabbutton.Font = Enum.Font.Code
-        tabbuton.TextColor3 = Color3.new(1,1,1)
+        tabbutton.TextColor3 = Color3.new(1,1,1)
         tabbutton.Parent = tabs
         local tab = Instance.new("ScrollingFrame")
         tab.Name = options.Name
