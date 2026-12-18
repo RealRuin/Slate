@@ -26,7 +26,7 @@ function library:CreateWindow(options)
     window.Draggable = true
     window.BorderSizePixel = 0
     window.Parent = s
-    local exec,ver = identifyexecutor()
+    local _,ver = identifyexecutor()
     local title = Instance.new("TextLabel")
     title.Name = "Title"
     title.Size = UDim2.new(0,480,0,20)
@@ -59,5 +59,20 @@ function library:CreateWindow(options)
     main.BackgroundColor3 = Color3.fromRGB(50,50,50)
     main.BorderSizePixel = 0
     main.Parent = window
+    local container = Instance.new("Frame")
+    container.Name = "Container"
+    container.Size = UDim2.new(0,470,0,250)
+    container.Position = UDim2.new(0,10,0,10)
+    container.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    container.BorderSizePixel = 0
+    container.Parent = main
+    local tabs = Instance.new("ScrollingFrame")
+    tabs.Name = "TabButtonContainer"
+    tabs.Size = UDim2.new(0,100,0,250)
+    tabs.Position = UDim2.new(0,490,0,10)
+    tabs.BackgroundColor3 = Color3.fromRGB(30,30,30)
+    tabs.BorderSizePixel = 0
+    tabs.ScrollBarThickness = 0
+    tabs.CanvasSize = UDim2.new(0,0,0,0)
 end
 return library
