@@ -29,10 +29,10 @@ function library:CreateWindow(options)
     local _,ver = identifyexecutor()
     local title = Instance.new("TextLabel")
     title.Name = "Title"
-    title.Size = UDim2.new(0,480,0,20)
-    title.Position = UDim2.new(0,60,0,0)
+    title.Size = UDim2.new(0,520,0,20)
+    title.Position = UDim2.new(0,40,0,0)
     title.Text = options.Name .. " " .. ver
-    title.TextSize = 14
+    title.TextSize = 12
     title.TextColor3 = Color3.new(1,1,1)
     title.Font = Enum.Font.Code
     title.BackgroundTransparency = 1
@@ -40,17 +40,18 @@ function library:CreateWindow(options)
     title.Parent = window
     local exit = Instance.new("TextButton")
     exit.Name = "Exit"
-    exit.Size = UDim2.new(0,30,0,30)
-    exit.Position = UDim2.new(0,570,0,0)
+    exit.Size = UDim2.new(0,20,0,20)
+    exit.Position = UDim2.new(0,580,0,0)
     exit.BorderSizePixel = 0
     exit.BackgroundTransparency = 1
     exit.Text = "X"
     exit.Font = Enum.Font.Code
     exit.TextColor3 = Color3.new(1,1,1)
-    exit.TextSize = 14
+    exit.TextSize = 12
     exit.Activated:Connect(function()
         folder:Destroy()
     end)
+    exit.AutoButtonColor = false
     exit.Parent = window
     local main = Instance.new("Frame")
     main.Name = "Main"
@@ -75,5 +76,49 @@ function library:CreateWindow(options)
     tabs.ScrollBarThickness = 0
     tabs.CanvasSize = UDim2.new(0,0,0,0)
     tabs.Parent = main
+    local windowstuff = {}
+    function windowstuff:CreateTab(options)
+        if type(options) ~= "function" then
+            error("Table expected, got " .. type(options),2)
+        end
+        if type(options.Name) ~= "string" then
+            error("String expected, got " .. type(options.Name),2)
+        end
+        if type(options.Callback) ~= "function" then
+            error("Function expected, got " .. type(options.Callback),2)
+        end
+        local tabpos = 0
+        for _, r in pairs(tabs:GetChildren()) do
+            tabpos += 20
+        end
+        if tabpos == 100 then
+            error("You can only have 5 tabs",2)
+        end
+        local tabbutton = Instance.new("TextButton")
+        tabbutton.Name = options.Name
+        tabbutton.Size = UDim2.new(0,100,0,20)
+        tabbutton.Position = UDim2.new(0,0,0,tabpos)
+        tabbutton.BackgroundColor3 = Color3.fromRGB(30,30,30)
+        tabbutton.BorderSizePixel = 0
+        tabbutton.Parent = tabs
+        local tab = Instance.new("ScrollingFrame")
+        tab.Name = options.Name
+        tab.Size = UDim2.new(1,0,1,0)
+        tab.BackgroundTransparency = 1
+        tab.CanvasSize = UDim2.new(0,0,0,0)
+        tab.BorderSizePixel = 0
+        tab.Visible = false
+        tabbutton.Activated:Connect(function()
+            for _, r in pairs(container:GetChildren()) do
+                r.Visible = false
+            end
+            for _, r in pairs(tabs:GetChildren()) do
+                r.BackgroundColor3 = Color3.fromRGB(30,30,30)
+            end
+            tabbutton.BackgroundColor3 = Color3.fromRGB(40,40,40)
+            tab.Visible = true
+        end)
+    end
+    return windowstuff
 end
 return library
