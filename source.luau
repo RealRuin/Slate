@@ -84,9 +84,6 @@ function library:CreateWindow(options)
         if type(options.Name) ~= "string" then
             error("String expected, got " .. type(options.Name),2)
         end
-        if type(options.Callback) ~= "function" then
-            error("Function expected, got " .. type(options.Callback),2)
-        end
         local tabpos = 0
         for _, r in pairs(tabs:GetChildren()) do
             tabpos += 20
