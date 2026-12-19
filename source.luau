@@ -106,6 +106,7 @@ function library:CreateWindow(options)
         tab.Size = UDim2.new(1,0,1,0)
         tab.BackgroundTransparency = 1
         tab.CanvasSize = UDim2.new(0,0,0,10)
+        tab.ScrollbarThickness = 0
         tab.BorderSizePixel = 0
         tab.Visible = false
         tab.Parent = container
