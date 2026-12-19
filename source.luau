@@ -105,7 +105,7 @@ function library:CreateWindow(options)
         tab.Name = options.Name
         tab.Size = UDim2.new(1,0,1,0)
         tab.BackgroundTransparency = 1
-        tab.CanvasSize = UDim2.new(0,0,0,0)
+        tab.CanvasSize = UDim2.new(0,0,0,10)
         tab.BorderSizePixel = 0
         tab.Visible = false
         tab.Parent = container
@@ -134,7 +134,8 @@ function library:CreateWindow(options)
                 labelpos += 45
             end
             tabpos += 5
-            label.Position = UDim2.new(0,5,0,labelpos)
+            label.Position = UDim2.new(0,5,0,labelpos + 5)
+            tab.CanvasSize = tab.CanvasSize + UDim2.new(0,0,0,40)
             label.BackgroundColor3 = Color3.fromRGB(40,40,40)
             label.BorderSizePixel = 0
             label.Text = options.Text
