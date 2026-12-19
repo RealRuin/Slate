@@ -108,7 +108,7 @@ function library:CreateWindow(options)
         tab.CanvasSize = UDim2.new(0,0,0,0)
         tab.BorderSizePixel = 0
         tab.Visible = false
-        tab.Parent = main
+        tab.Parent = container
         tabbutton.Activated:Connect(function()
             for _, r in pairs(container:GetChildren()) do
                 r.Visible = false
@@ -119,6 +119,31 @@ function library:CreateWindow(options)
             tabbutton.BackgroundColor3 = Color3.fromRGB(40,40,40)
             tab.Visible = true
         end)
+        local tabstuff = {}
+        function tabstuff:CreateLabel(options)
+            if type(options) ~= "table" then
+                error("Table expected, got " .. type(options),2)
+            end
+            if type(options.Text) ~= "string" then
+                error("String expected, got " .. type(options.Text),2)
+            end
+            local label = Instance.new("TextLabel")
+            label.Size = UDim2.new(0,460,0,40)
+            local labelpos = 0
+            for _, r in pairs(tab:GetChildren()) do
+                labelpos += 45
+            end
+            tabpos += 5
+            label.Position = UDim2.new(0,5,0,labelpos)
+            label.BackgroundColor3 = Color3.fromRGB(40,40,40)
+            label.BorderSizePixel = 0
+            label.Text = options.Text
+            label.Font = Enum.Font.Code
+            label.TextSize = 16
+            label.TextColor3 = Color3.new(1,1,1)
+            label.Parent = tab
+        end
+        return tabstuff
     end
     return windowstuff
 end
