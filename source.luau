@@ -171,6 +171,7 @@ function library:CreateWindow(options)
             btnText.Font = Enum.Font.Code
             btnText.TextColor3 = Color3.new(1,1,1)
             btnText.TextSize = 10
+            btnText.Parent = tab
             local codebtn = Instance.new("TextButton")
             codebtn.Size = UDim2.new(0,50,0,24)
             codebtn.Position = UDim2.new(0,405,0,btnpos + 5)
@@ -184,6 +185,7 @@ function library:CreateWindow(options)
             codebtn.Activated:Connect(function()
                 options.Callback()
             end)
+            codebtn.Parent = tab
         end
         return tabstuff
     end
