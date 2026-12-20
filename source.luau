@@ -174,7 +174,7 @@ function library:CreateWindow(options)
             local codebtn = Instance.new("TextButton")
             codebtn.Size = UDim2.new(0,50,0,24)
             codebtn.Position = UDim2.new(0,405,0,btnpos + 5)
-            codebtn.BackgroundColor3 = COlor3.fromRGB(40,40,40)
+            codebtn.BackgroundColor3 = Color3.fromRGB(40,40,40)
             codebtn.BorderSizePixel = 0
             codebtn.AutoButtonColor = false
             codebtn.Text = "Run"
