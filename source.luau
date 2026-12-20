@@ -157,7 +157,7 @@ function library:CreateWindow(options)
                 error("Function expected, got " .. type(options.Callback),2)
             end
             local btnText = Instance.new("TextLabel")
-            btn.Size = UDim2.new(0,400,0,24)
+            btnText.Size = UDim2.new(0,400,0,24)
             local btnpos = 0
             for _, r in pairs(tab:GetChildren()) do
                 btnpos += 29
