@@ -129,21 +129,60 @@ function library:CreateWindow(options)
                 error("String expected, got " .. type(options.Text),2)
             end
             local label = Instance.new("TextLabel")
-            label.Size = UDim2.new(0,460,0,40)
+            label.Size = UDim2.new(0,460,0,24)
             local labelpos = 0
             for _, r in pairs(tab:GetChildren()) do
-                labelpos += 45
+                labelpos += 29
             end
             tabpos += 5
             label.Position = UDim2.new(0,5,0,labelpos + 5)
-            tab.CanvasSize = tab.CanvasSize + UDim2.new(0,0,0,45)
+            tab.CanvasSize = tab.CanvasSize + UDim2.new(0,0,0,29)
             label.BackgroundColor3 = Color3.fromRGB(40,40,40)
             label.BorderSizePixel = 0
-            label.Text = options.Text
+            label.Text = " " .. options.Text
+            label.TextXAlignment = Enum.TextXAlignment.Left
             label.Font = Enum.Font.Code
-            label.TextSize = 16
+            label.TextSize = 10
             label.TextColor3 = Color3.new(1,1,1)
             label.Parent = tab
+        end
+        function tabstuff:CreateButton(options)
+            if type(options) ~= "table" then
+                error("Table expected, got " .. type(options),2)
+            end
+            if type(options.Name) ~= "string" then
+                error("String expected, got " .. type(options.Name),2)
+            end
+            if type(options.Callback) ~= "function" then
+                error("Function expected, got " .. type(options.Callback),2)
+            end
+            local btnText = Instance.new("TextLabel")
+            btn.Size = UDim2.new(0,400,0,24)
+            local btnpos = 0
+            for _, r in pairs(tab:GetChildren()) do
+                btnpos += 29
+            end
+            btnText.Position = UDim2.new(0,5,0,btnpos + 5)
+            btnText.BackgroundColor3 = Color3.fromRGB(40,40,40)
+            btntext.BorderSizePixel = 0
+            btnText.Text = " " .. options.Name
+            btnText.TextXAlignment = Enum.TextXAlignment.Left
+            btnText.Font = Enum.Font.Code
+            btnText.TextColor3 = Color3.new(1,1,1)
+            btnText.TextSize = 10
+            local codebtn = Instance.new("TextButton")
+            codebtn.Size = UDim2.new(0,50,0,24)
+            codebtn.Position = UDim2.new(0,405,0,btnpos + 5)
+            codebtn.BackgroundColor3 = COlor3.fromRGB(40,40,40)
+            codebtn.BorderSizePixel = 0
+            codebtn.AutoButtonColor = false
+            codebtn.Text = "Run"
+            codebtn.TextColor3 = Color3.new(1,1,1)
+            codebtn.Font = Enum.Font.Code
+            codebtn.TextSize = 10
+            codebtn.Activated:Connect(function()
+                options.Callback()
+            end)
         end
         return tabstuff
     end
