@@ -163,6 +163,7 @@ function library:CreateWindow(options)
                 btnpos += 29
             end
             btnText.Position = UDim2.new(0,5,0,btnpos + 5)
+            tab.CanvasSize = tab.CanvasSize + UDim2.new(0,0,0,29)
             btnText.BackgroundColor3 = Color3.fromRGB(40,40,40)
             btntext.BorderSizePixel = 0
             btnText.Text = " " .. options.Name
