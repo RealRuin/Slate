@@ -157,7 +157,7 @@ function library:CreateWindow(options)
                 error("Function expected, got " .. type(options.Callback),2)
             end
             local btnText = Instance.new("TextLabel")
-            btnText.Size = UDim2.new(0,400,0,24)
+            btnText.Size = UDim2.new(0,405,0,24)
             local btnpos = 0
             for _, r in pairs(tab:GetChildren()) do
                 btnpos += 29
@@ -174,7 +174,7 @@ function library:CreateWindow(options)
             btnText.Parent = tab
             local codebtn = Instance.new("TextButton")
             codebtn.Size = UDim2.new(0,50,0,24)
-            codebtn.Position = UDim2.new(0,410,0,btnpos + 5)
+            codebtn.Position = UDim2.new(0,415,0,btnpos + 5)
             codebtn.BackgroundColor3 = Color3.fromRGB(40,40,40)
             codebtn.BorderSizePixel = 0
             codebtn.AutoButtonColor = false
